@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destination Details - WanderLust</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="container">
+        <a href="/" class="logo">WanderLust.</a>
+        <div class="nav-links" id="nav-links">
+             <button class="theme-toggle" id="theme-toggle">🌙</button>
+        </div>
+    </nav>
+
+    <div id="destination-content" class="container">
+        <!-- Content inject javascript -->
+        <p style="margin-top: 50px; text-align: center;">Loading...</p>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="booking-modal" id="booking-modal">
+        <div class="auth-box">
+            <h2>Book Your Experience</h2>
+            <p id="modal-destination-name" style="margin-bottom: 20px; color: var(--primary-color);"></p>
+            <form id="booking-form">
+                <div class="form-group">
+                    <label>Select Date</label>
+                    <input type="date" id="booking-date" required>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary" style="width: 100%">Confirm Booking</button>
+                </div>
+                <button type="button" class="btn btn-outline" onclick="closeModal()" style="width: 100%">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/layout.js"></script>
+    <script src="js/destination.js"></script>
+    <script>
+        // Init theme
+        const theme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+             const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            document.getElementById('theme-toggle').textContent = next === 'light' ? '🌙' : '☀️';
+        });
+    </script>
+</body>
+</html>

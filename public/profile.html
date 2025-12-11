@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Settings - WanderLust</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="container">
+        <a href="/" class="logo">WanderLust.</a>
+        <div class="nav-links" id="nav-links">
+             <button class="theme-toggle" id="theme-toggle">🌙</button>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 600px; margin-top: 50px;">
+        <h2 class="section-title">Profile Settings</h2>
+        
+        <div class="info-box">
+             <form id="profile-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" disabled style="opacity: 0.7; cursor: not-allowed;">
+                    <small style="opacity: 0.6;">Username cannot be changed.</small>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Update Profile</button>
+            </form>
+        </div>
+
+        <div class="info-box" style="margin-top: 30px; border-color: rgba(239, 68, 68, 0.3);">
+            <h3 style="margin-bottom: 20px;">Security</h3>
+            <form id="password-form">
+                <div class="form-group">
+                    <label>New Password</label>
+                    <input type="password" id="new-password" required minlength="6">
+                </div>
+                <button type="submit" class="btn btn-outline" style="color: #ef4444; border-color: #ef4444;">Change Password</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/layout.js"></script>
+    <script src="js/profile.js"></script>
+    <script>
+        // Init theme (duplicate logic, could be in layout.js but keeping safe)
+        const theme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+             const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            document.getElementById('theme-toggle').textContent = next === 'light' ? '🌙' : '☀️';
+        });
+    </script>
+</body>
+</html>

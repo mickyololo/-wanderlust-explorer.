@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - WanderLust</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="container">
+        <a href="/" class="logo">WanderLust.</a>
+        <div class="nav-links" id="nav-links">
+             <button class="theme-toggle" id="theme-toggle">🌙</button>
+        </div>
+    </nav>
+
+    <header class="hero container" style="height: 40vh; background-image: url('https://images.unsplash.com/photo-1526772662000-3f88f107f500?q=80&w=2070&auto=format&fit=crop');">
+        <div class="hero-content">
+            <h1>About WanderLust</h1>
+            <p style="font-size: 1.2rem;">Our mission is to help you discover the world.</p>
+        </div>
+    </header>
+
+    <main class="container" style="padding: 50px 0;">
+        <div class="detail-content" style="grid-template-columns: 1fr;">
+            <div class="info-box">
+                <h2>Who We Are</h2>
+                <p style="line-height: 1.8; margin-top: 20px;">
+                    WanderLust is a premier travel discovery platform designed for modern adventurers. 
+                    Founded in 2025, we connect travelers with curated experiences, luxury hotels, and exclusive events across the globe.
+                    Whether you are looking for a romantic getaway in Paris, a historic tour in Rome, or an adventure in the Grand Canyon, 
+                    we provide the tools to make your journey unforgettable.
+                </p>
+            </div>
+
+            <div class="grid" style="margin-top: 50px;">
+                <div class="card" style="text-align: center; padding: 20px;">
+                    <h3 style="margin-bottom: 10px; font-size: 2rem; color: var(--primary-color);">50+</h3>
+                    <p>Countries</p>
+                </div>
+                <div class="card" style="text-align: center; padding: 20px;">
+                    <h3 style="margin-bottom: 10px; font-size: 2rem; color: var(--primary-color);">10k+</h3>
+                    <p>Happy Travelers</p>
+                </div>
+                <div class="card" style="text-align: center; padding: 20px;">
+                    <h3 style="margin-bottom: 10px; font-size: 2rem; color: var(--primary-color);">500+</h3>
+                    <p>Experiences</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/layout.js"></script>
+    <script>
+        // Init theme
+        const theme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+             const current = document.documentElement.getAttribute('data-theme');
+            const next = current === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            document.getElementById('theme-toggle').textContent = next === 'light' ? '🌙' : '☀️';
+        });
+
+        // Basic Nav Init
+        let currentUser = JSON.parse(localStorage.getItem('user'));
+        if (typeof updateNavUI === 'function') {
+            updateNavUI(currentUser);
+        }
+    </script>
+</body>
+</html>
